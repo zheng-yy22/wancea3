@@ -1,0 +1,63 @@
+# ============================================================
+# 工业表面缺陷检测系统 - 依赖清单
+# 基于 PatchCore + TTT4AS + Flask
+# ============================================================
+
+# ---------- PatchCore 核心依赖 (保留原版本) ----------
+click>=8.0.3
+matplotlib>=3.5.0
+pillow>=8.4.0
+pretrainedmodels>=0.7.4
+torch>=1.10.0
+scikit-image>=0.18.3
+scikit-learn>=1.0.1
+scipy>=1.7.1
+torchvision>=0.11.1
+tqdm>=4.62.3
+
+# ---------- FAISS 最近邻搜索 (二选一) ----------
+# GPU版本 - 需要CUDA支持，推荐用于生产环境
+# faiss-gpu>=1.7.2
+
+# CPU版本 - 适用于无GPU环境，或首次测试
+faiss-cpu>=1.7.2
+
+# ---------- Web服务框架 (新增) ----------
+flask>=2.3.0
+flask-cors>=4.0.0
+werkzeug>=2.3.0
+
+# ---------- 图像处理增强 (新增) ----------
+opencv-python>=4.8.0
+
+# ---------- 数据库 (SQLite内置，无需额外安装) ----------
+
+# ---------- 工具库 (新增) ----------
+numpy>=1.21.0  # 显式指定，避免版本冲突
+colorlog>=6.7.0  # 彩色日志（可选）
+
+# ============================================================
+# 安装说明
+# ============================================================
+#
+# 【GPU版本安装】(推荐)
+# 1. 取消注释 faiss-gpu
+# 2. 注释掉 faiss-cpu
+# 3. 确保已安装 CUDA 11.0+
+# 4. pip install -r requirements.txt
+#
+# 【CPU版本安装】(默认)
+# 1. 保持当前配置
+# 2. pip install -r requirements.txt
+#
+# 【国内镜像加速】
+# pip install -i https://pypi.tuna.tsinghua.edu.cn/simple -r requirements.txt
+#
+# 【指定torch版本】
+# 如果需要特定CUDA版本的torch，请访问：
+# https://pytorch.org/get-started/locally/
+#
+# 示例 - CUDA 11.8:
+# pip install torch==2.0.0+cu118 torchvision==0.15.0+cu118 --index-url https://download.pytorch.org/whl/cu118
+#
+# ============================================================
